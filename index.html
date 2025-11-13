@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FF6600">
+    <title>ORANGE NET - نظام الدخول الآمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <div class="main-wrapper">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100">
+                    <rect width="100" height="100" fill="#FF6600" rx="10"/>
+                    <path d="M50 20 Q70 35 70 50 Q70 70 50 80 Q30 70 30 50 Q30 35 50 20" fill="none" stroke="white" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="5" fill="white"/>
+                </svg>
+            </div>
+            <h1>ORANGE NET</h1>
+            <p>مرحباً بك في شبكة الهوت سبوت الآمنة</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <div class="input-box">
+                        <input type="tel" id="username" placeholder="أدخل الأرقام" inputmode="numeric" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-box">
+                        <input type="tel" id="password" placeholder="أدخل الأرقام" inputmode="numeric" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> دخول
+                </button>
+
+                <button type="button" class="btn-camera" onclick="openSmartCamera()">
+                    <i class="fas fa-camera"></i> مسح ذكي
+                </button>
+            </form>
+
+            <div id="alertBox" class="alert hidden"></div>
+
+            <div class="utility-row">
+                <button class="utility-btn" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+                <button class="utility-btn" onclick="openSales()">
+                    <i class="fas fa-map-marker-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Camera Popup -->
+    <div id="cameraPopup" class="camera-popup hidden">
+        <div class="camera-box">
+            <button class="close-btn" onclick="closeSmartCamera()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <video id="cameraVideo" playsinline autoplay muted></video>
+
+            <div class="scan-frame">
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+                <div class="scan-line"></div>
+            </div>
+
+            <div class="camera-hint">
+                <p id="hintText">وجّه الكاميرا نحو الأرقام</p>
+            </div>
+
+            <div class="camera-status" id="cameraStatus"></div>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div id="successPage" class="success-page hidden">
+        <div class="success-box">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تمام! تم الدخول بنجاح</h2>
+            <p>مرحباً بك في ORANGE NET</p>
+
+            <div class="timer-box">
+                <div class="timer" id="timer">08:00:00</div>
+                <p>ساعات متبقية</p>
+            </div>
+
+            <p class="quote">صلي على الحبيب، صلى الله عليه وسلم</p>
+
+            <button onclick="handleLogout()" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> خروج
+            </button>
+        </div>
+    </div>
+
+    <!-- Sales Modal -->
+    <div id="salesModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSales()">×</button>
+            <h3>نقاط البيع</h3>
+            <div class="sales-list">
+                <div class="sales-card">
+                    <div class="sales-name">أحمد محمد</div>
+                    <div class="sales-city">الرياض - حي الملقا</div>
+                    <a href="tel:+966501234567">اتصل</a>
+                </div>
+                <div class="sales-card">
+                    <div class="sales-name">فاطمة علي</div>
+                    <div class="sales-city">جدة - حي السلامة</div>
+                    <a href="tel:+966501234568">اتصل</a>
+                </div>
+                <div class="sales-card">
+                    <div class="sales-name">عمر خالد</div>
+                    <div class="sales-city">الدمام - حي الشاطئ</div>
+                    <a href="tel:+966501234569">اتصل</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
